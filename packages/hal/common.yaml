@@ -2,6 +2,8 @@ esp32:
   variant: esp32c3
   framework:
     type: esp-idf
+    advanced:
+      flash_chip: generic
 
 light:
   - platform: esp32_rmt_led_strip
