@@ -1,7 +1,18 @@
 packages:
   panaproxy: !include packages/panaproxy/panaproxy.yaml
   common: !include packages/panaproxy/factory_common.yaml
-  wifi: !include packages/panaproxy/factory_wifi.yaml
+
+improv_serial:
+
+improv_ble:
+  authorizer: none
+
+wifi:
+  ap:
+    ssid: IoTLabs PanaProxy
+
+captive_portal:
+  id: captive_portal_
 
 dashboard_import:
   package_import_url: github://IoTLabs-pl/PanaProxy/blueprint.yaml@latest
@@ -19,3 +30,9 @@ binary_sensor:
     on_press:
       then:
         - lambda: id(captive_portal_).start();
+
+sensor:
+  - platform: wifi_signal
+    name: RSSI
+    entity_category: diagnostic
+    update_interval: 60s
