@@ -1,15 +1,19 @@
 packages:
   common: !include common.yaml
 
-ethernet:
-  type: W5500
-  clk_pin: 
+spi:
+  id: eth_spi
+  clk_pin:
     number: GPIO8
     ignore_strapping_warning: true
   mosi_pin:
     number: GPIO9
     ignore_strapping_warning: true
   miso_pin: GPIO6
+
+ethernet:
+  type: W5500
+  spi_id: eth_spi
   cs_pin: GPIO0
   interrupt_pin: GPIO1
   reset_pin: GPIO7
