@@ -98,6 +98,17 @@ You'll see:
 
 </details>
 
+<details>
+<summary>
+<h3 style="display:inline-block">Heat Request Zone 1/2 has the wrong range?</h3>
+</summary>
+
+The range of `Heat Request` and `Cool Request` depends on the zone sensor and heating/cooling mode (`10–30 °C` for room thermostat mode, `20–65 °C` for direct water heating, `-5…+5 °C` for compensation curve).
+
+ESPHome sends entity limits to Home Assistant only once when the API connection is established and does not allow the device to reset that connection on its own, so a newly detected mode is saved and applied on the next boot. Restart PanaProxy after first installation or after changing the zone sensor or heating/cooling mode.
+
+</details>
+
 ---
 
 ## ⚙️ Advanced Users: Customizing the Firmware
